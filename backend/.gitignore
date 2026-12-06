@@ -1,0 +1,16 @@
+# --- Back-end (Python / Django) ---
+# Ton environnement Python : chacun recrée le sien
+venv/
+# Fichiers temporaires que Python crée tout seul
+__pycache__/
+*.pyc
+# Ta base de données locale : chacun a la sienne
+db.sqlite3
+
+# --- Secrets ---
+# Mots de passe et clés : ne jamais envoyer sur GitHub
+.env
+
+# --- Windows ---
+# Fichier de miniatures que Windows ajoute
+Thumbs.db
