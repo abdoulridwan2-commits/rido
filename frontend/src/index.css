@@ -1,1 +1,15 @@
+/* Charge tous les styles de Tailwind */
 @import "tailwindcss";
+
+/* @theme : ici on ajoute nos propres réglages à Tailwind.
+   Chaque ligne "--color-nom" crée des classes bg-nom, text-nom, border-nom... */
+@theme {
+  --color-feuille: #1f6b3a; /* vert feuille : actions principales */
+  --color-nuit: #0f2e1c; /* vert nuit : titres, zones foncées */
+  --color-laterite: #a8481f; /* terre latérite : marché, accents */
+  --color-soleil: #e8b431; /* soleil de mil : alertes, mise en avant */
+  --color-pluie: #1f6f9a; /* bleu : météo et eau */
+  --color-sable: #eadfc8; /* sable : cartes, séparations */
+  --color-creme: #f7f2e7; /* crème : fond des pages */
+  --color-doux: #5a6b5f; /* gris-vert : textes secondaires */
+}
