@@ -1,11 +1,10 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite"; // AJOUT 1 : on importe le plugin Tailwind
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
-  plugins: [react()],
-})
+  plugins: [
+    react(),
+    tailwindcss(), // AJOUT 2 : on active le plugin Tailwind
+  ],
+});
