@@ -2,6 +2,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom"; // active la navigation par adresse
+import "@fontsource-variable/bricolage-grotesque"; // police des titres
+import "@fontsource-variable/source-sans-3"; // police du texte courant
 import "./index.css";
 import App from "./App.jsx";
 
