@@ -4,6 +4,7 @@
 /* @theme : ici on ajoute nos propres réglages à Tailwind.
    Chaque ligne "--color-nom" crée des classes bg-nom, text-nom, border-nom... */
 @theme {
+  /* --- Palette de rido --- */
   --color-feuille: #1f6b3a; /* vert feuille : actions principales */
   --color-nuit: #0f2e1c; /* vert nuit : titres, zones foncées */
   --color-laterite: #a8481f; /* terre latérite : marché, accents */
@@ -12,4 +13,10 @@
   --color-sable: #eadfc8; /* sable : cartes, séparations */
   --color-creme: #f7f2e7; /* crème : fond des pages */
   --color-doux: #5a6b5f; /* gris-vert : textes secondaires */
+
+  /* --- Polices de rido --- */
+  --font-titre:
+    "Bricolage Grotesque Variable", system-ui, sans-serif; /* titres */
+  --font-sans:
+    "Source Sans 3 Variable", system-ui, sans-serif; /* texte courant */
 }
