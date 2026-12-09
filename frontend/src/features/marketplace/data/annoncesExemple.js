@@ -91,3 +91,21 @@ export const annoncesExemple = [
     vendeur: { id: 8, nom: "[Nom du vendeur]", profil: "fournisseur" },
   },
 ];
+
+// trouverAnnonce : cherche UNE annonce par son numéro et ajoute les détails qui manquent.
+// Entrée : "id" (un nombre). Sortie : l'annonce complète, ou null si elle n'existe pas.
+// Plus tard, cette fonction sera remplacée par un appel à l'API : GET /annonces/{id}
+export function trouverAnnonce(id) {
+  // find : cherche la première annonce dont le numéro correspond
+  const annonce = annoncesExemple.find((a) => a.id === id);
+  if (!annonce) return null;
+  return {
+    // Détails par défaut (entre crochets = à remplacer par de vraies données)
+    description: "[Description écrite par le vendeur]",
+    quantite_disponible: "[x] " + annonce.unite,
+    quantite_minimum: "[x] " + annonce.unite,
+    mode_livraison: "À convenir avec le vendeur",
+    // "...annonce" recopie les vraies valeurs de l'annonce par-dessus les valeurs par défaut
+    ...annonce,
+  };
+}
