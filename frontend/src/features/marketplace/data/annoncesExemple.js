@@ -1,8 +1,6 @@
 // annoncesExemple.js : FAUSSES données pour construire l'interface en attendant l'API.
 // Elles ont la même forme que les réponses prévues dans docs/api.md.
 // ATTENTION : prix, lieux et noms sont des EXEMPLES, pas de vraies données de marché.
-
-// "export const" rend cette liste utilisable depuis un autre fichier.
 export const annoncesExemple = [
   {
     id: 1,
@@ -12,7 +10,7 @@ export const annoncesExemple = [
     unite: "kg",
     lieu: "Kara",
     statut: "disponible",
-    photo_principale: null, // null = pas encore de vraie photo
+    photo_principale: null,
     vendeur: { id: 1, nom: "[Nom du vendeur]", profil: "producteur" },
   },
   {
@@ -47,5 +45,49 @@ export const annoncesExemple = [
     statut: "disponible",
     photo_principale: null,
     vendeur: { id: 4, nom: "[Nom du vendeur]", profil: "eleveur" },
+  },
+  {
+    id: 5,
+    titre: "Mangues",
+    categorie: { code: "fruits", nom: "Fruits" },
+    prix: 500,
+    unite: "kg",
+    lieu: "Atakpamé",
+    statut: "disponible",
+    photo_principale: null,
+    vendeur: { id: 5, nom: "[Nom du vendeur]", profil: "producteur" },
+  },
+  {
+    id: 6,
+    titre: "Tilapia frais",
+    categorie: { code: "pisciculture", nom: "Pisciculture" },
+    prix: 2000,
+    unite: "kg",
+    lieu: "Lomé",
+    statut: "disponible",
+    photo_principale: null,
+    vendeur: { id: 6, nom: "[Nom du vendeur]", profil: "pisciculteur" },
+  },
+  {
+    id: 7,
+    titre: "Riz local",
+    categorie: { code: "cereales", nom: "Céréales" },
+    prix: 650,
+    unite: "kg",
+    lieu: "Kara",
+    statut: "disponible",
+    photo_principale: null,
+    vendeur: { id: 7, nom: "[Nom du vendeur]", profil: "cooperative" },
+  },
+  {
+    id: 8,
+    titre: "Engrais NPK",
+    categorie: { code: "intrants", nom: "Intrants agricoles" },
+    prix: 25000,
+    unite: "sac",
+    lieu: "Kara",
+    statut: "sur_commande",
+    photo_principale: null,
+    vendeur: { id: 8, nom: "[Nom du vendeur]", profil: "fournisseur" },
   },
 ];
