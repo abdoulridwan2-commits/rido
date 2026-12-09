@@ -1,13 +1,15 @@
 // AnnonceDetailPage.jsx : la fiche d'UNE annonce.
 // Entrée : le numéro de l'annonce, lu dans l'adresse (par exemple /marche/3).
 // Sortie : photo, prix, informations, vendeur et boutons de contact.
+
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { trouverAnnonce } from "../data/annoncesExemple";
 import { fondsPhoto } from "../data/categories";
 
 export default function AnnonceDetailPage() {
-  // useParams lit le "3" de /marche/3. C'est un texte : Number(...) le transforme en nombre.
+  // useParams lit le "3" de /marche/3.
+  // C'est un texte : Number(...) le transforme en nombre.
   const { id } = useParams();
   const annonce = trouverAnnonce(Number(id));
 
@@ -21,9 +23,11 @@ export default function AnnonceDetailPage() {
         <h1 className="font-titre text-3xl font-bold text-nuit">
           Annonce introuvable
         </h1>
+
         <p className="mt-2 text-lg text-doux">
           Cette annonce n'existe pas ou a été retirée.
         </p>
+
         <Link
           to="/marche"
           className="mt-4 inline-block font-bold text-feuille underline"
@@ -81,6 +85,7 @@ export default function AnnonceDetailPage() {
             >
               {estDisponible ? "Disponible" : "Sur commande"}
             </span>
+
             <span className="text-doux">{annonce.categorie.nom}</span>
           </div>
 
@@ -100,6 +105,7 @@ export default function AnnonceDetailPage() {
                 {annonce.quantite_disponible}
               </p>
             </div>
+
             <div className="rounded-xl bg-white p-3">
               <p className="text-base text-doux">Commande minimum</p>
               <p className="text-lg font-bold text-nuit">
@@ -109,26 +115,37 @@ export default function AnnonceDetailPage() {
           </div>
 
           <p className="text-lg text-nuit">Lieu : {annonce.lieu}</p>
+
           <p className="text-lg text-nuit">{annonce.description}</p>
+
           <p className="text-base text-doux">
             Livraison : {annonce.mode_livraison}
           </p>
 
-          {/* Carte du vendeur (le lien vers son profil viendra plus tard) */}
-          <div className="flex items-center gap-3 rounded-2xl bg-white p-4">
+          {/* Carte du vendeur : un clic ouvre son profil */}
+          <Link
+            to={`/vendeurs/${annonce.vendeur.id}`}
+            className="flex items-center gap-3 rounded-2xl bg-white p-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-feuille/40"
+          >
             <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-sable text-sm font-bold text-nuit">
               [Logo]
             </div>
-            <div>
+
+            <div className="flex-1">
               <p className="text-lg font-bold text-nuit">
                 {annonce.vendeur.nom}
               </p>
+
               <p className="text-base text-doux">
                 <span className="capitalize">{annonce.vendeur.profil}</span> ·{" "}
                 {annonce.lieu}
               </p>
             </div>
-          </div>
+
+            <span className="text-base font-bold text-feuille">
+              Voir le profil →
+            </span>
+          </Link>
 
           {/* Boutons de contact */}
           <div className="flex flex-wrap gap-3">
@@ -139,6 +156,7 @@ export default function AnnonceDetailPage() {
             >
               Appeler
             </button>
+
             <button
               type="button"
               onClick={afficherContact}
