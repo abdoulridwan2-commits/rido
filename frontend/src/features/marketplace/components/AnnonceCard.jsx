@@ -1,18 +1,9 @@
 // AnnonceCard.jsx : une "carte" qui présente UNE annonce (photo, titre, prix, lieu).
+// Toute la carte est un lien : un clic ouvre la fiche de l'annonce (/marche/3, par exemple).
 // Entrée (props) : "annonce", un objet comme ceux de annoncesExemple.js
 // Sortie : un bloc d'interface à afficher dans une page.
-
-// Table de correspondance : code de catégorie -> couleur de fond du bloc "photo".
-// Les noms de classes sont écrits en entier pour que Tailwind les reconnaisse.
-const fondsPhoto = {
-  cereales: "bg-[#F1D98A]",
-  fruits: "bg-[#F6C79B]",
-  legumes: "bg-[#B5D8AB]",
-  tubercules: "bg-[#DDBF98]",
-  elevage: "bg-[#EBC9AE]",
-  pisciculture: "bg-[#B4D3E3]",
-  intrants: "bg-[#CFCDB8]",
-};
+import { Link } from "react-router-dom";
+import { fondsPhoto } from "../data/categories";
 
 export default function AnnonceCard({ annonce }) {
   // Couleur du bloc photo ; "bg-sable" si la catégorie est inconnue (?? = valeur de secours)
@@ -22,7 +13,12 @@ export default function AnnonceCard({ annonce }) {
   const prix = annonce.prix.toLocaleString("fr-FR");
 
   return (
-    <article className="bg-white rounded-2xl overflow-hidden shadow-sm">
+    // Link : comme un lien <a>, mais sans recharger le site.
+    // focus-visible:ring : un contour vert apparaît quand on navigue au clavier.
+    <Link
+      to={`/marche/${annonce.id}`}
+      className="block overflow-hidden rounded-2xl bg-white shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-feuille/40"
+    >
       {/* Zone photo : vraie image si elle existe, sinon un bloc coloré avec le nom du produit */}
       {annonce.photo_principale ? (
         <img
@@ -52,6 +48,6 @@ export default function AnnonceCard({ annonce }) {
           {annonce.lieu}
         </p>
       </div>
-    </article>
+    </Link>
   );
 }
