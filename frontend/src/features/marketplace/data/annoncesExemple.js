@@ -109,3 +109,30 @@ export function trouverAnnonce(id) {
     ...annonce,
   };
 }
+
+// annoncesDuVendeur : toutes les annonces d'UN vendeur.
+// Entrée : "idVendeur" (un nombre). Sortie : une liste d'annonces.
+// Plus tard : GET /annonces?vendeur={id}
+export function annoncesDuVendeur(idVendeur) {
+  // filter : garde seulement les annonces dont le vendeur a ce numéro
+  return annoncesExemple.filter((a) => a.vendeur.id === idVendeur);
+}
+
+// trouverVendeur : les informations publiques d'UN vendeur.
+// Entrée : "idVendeur". Sortie : l'objet vendeur, ou null s'il n'a aucune annonce.
+// Plus tard : GET /vendeurs/{id}
+export function trouverVendeur(idVendeur) {
+  const annonces = annoncesDuVendeur(idVendeur);
+  if (annonces.length === 0) return null;
+  const premiere = annonces[0];
+  return {
+    // Valeurs par défaut (entre crochets = à remplacer par de vraies données)
+    zone_de_vente: "[Zones de vente]",
+    description: "[Présentation écrite par le vendeur]",
+    date_inscription: "[date]",
+    // Les vraies valeurs du vendeur (id, nom, profil) passent par-dessus
+    ...premiere.vendeur,
+    ville: premiere.lieu,
+    nombre_annonces: annonces.length,
+  };
+}
