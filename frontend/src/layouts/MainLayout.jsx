@@ -22,6 +22,9 @@ export default function MainLayout() {
           <NavLink to="/" end className={styleLien}>
             Accueil
           </NavLink>
+          <NavLink to="/inscription" className={styleLien}>
+            Créer un compte
+          </NavLink>
           <NavLink to="/marche" className={styleLien}>
             Marché
           </NavLink>
