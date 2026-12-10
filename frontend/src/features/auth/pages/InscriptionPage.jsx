@@ -5,69 +5,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { profils } from "../data/profils";
-
-// Enlève les espaces, points et tirets d'un numéro : "90 12-34.56" devient "90123456".
-function nettoyerTelephone(texte) {
-  return texte.replace(/[\s.-]/g, "");
-}
-
-// Un numéro est valide s'il a 8 chiffres, avec ou sans "+228" devant.
-// L'expression ^(\+228)?\d{8}$ veut dire : début, "+228" facultatif, 8 chiffres, fin.
-function telephoneValide(texte) {
-  return /^(\+228)?\d{8}$/.test(nettoyerTelephone(texte));
-}
-
-// Met le numéro au format international attendu par l'API : "+228" + 8 chiffres.
-function formaterTelephone(texte) {
-  return "+228" + nettoyerTelephone(texte).replace(/^\+228/, "");
-}
-
-// Un champ de formulaire réutilisable : étiquette + zone de saisie + message d'erreur.
-// Entrées : id, label, value, onChange, erreur (texte ou rien), et quelques réglages.
-function Champ({
-  id,
-  label,
-  type = "text",
-  value,
-  onChange,
-  placeholder,
-  erreur,
-  inputMode,
-  autoComplete,
-}) {
-  return (
-    <div>
-      {/* htmlFor relie l'étiquette à la zone de saisie : cliquer sur le texte active le champ */}
-      <label htmlFor={id} className="text-base font-semibold text-nuit">
-        {label}
-      </label>
-      <input
-        id={id}
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        inputMode={inputMode}
-        autoComplete={autoComplete}
-        aria-invalid={erreur ? "true" : "false"}
-        aria-describedby={erreur ? `${id}-erreur` : undefined}
-        className={`mt-1 w-full min-h-12 rounded-xl border-2 bg-white px-3 text-lg focus:outline-none ${
-          erreur ? "border-laterite" : "border-sable focus:border-feuille"
-        }`}
-      />
-      {/* role="alert" : les lecteurs d'écran annoncent l'erreur dès qu'elle apparaît */}
-      {erreur && (
-        <p
-          id={`${id}-erreur`}
-          role="alert"
-          className="mt-1 text-base font-semibold text-laterite"
-        >
-          {erreur}
-        </p>
-      )}
-    </div>
-  );
-}
+import Champ from "../../../components/Champ";
+import { telephoneValide, formaterTelephone } from "../../../lib/telephone";
 
 export default function InscriptionPage() {
   // Les "boîtes à mémoire" de la page
