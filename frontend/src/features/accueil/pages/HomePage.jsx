@@ -55,10 +55,16 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Emplacement de la grande photo d'ouverture (vraie photo à ajouter plus tard) */}
-        <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-[#B5D8AB] px-4 text-center text-xl font-semibold text-nuit">
-          Grande photo d'ouverture (à ajouter)
-        </div>
+               {/* Photo d'ouverture : pas de chargement différé, car elle est visible dès l'arrivée */}
+        <img
+          src="/images/accueil/ouverture.webp"
+          alt="Étal de marché avec des poivrons rouges, jaunes et verts, des carottes et des concombres"
+          width="1280"
+          height="960"
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[4/3] w-full rounded-3xl object-cover"
+        />
       </section>
 
       {/* ----- 2. Accès par profil ----- */}
