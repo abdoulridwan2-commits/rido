@@ -4,6 +4,7 @@
 //          Pour l'instant, personne n'est vraiment connecté.
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { profils } from "../data/profils";
 import Champ from "../../../components/Champ";
 import { telephoneValide, formaterTelephone } from "../../../lib/telephone";
 
