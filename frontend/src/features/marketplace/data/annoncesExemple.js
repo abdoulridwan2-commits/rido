@@ -10,7 +10,7 @@ export const annoncesExemple = [
     unite: "kg",
     lieu: "Kara",
     statut: "disponible",
-    photo_principale: null,
+    photo_principale: "/images/exemples/mais-jaune.webp",
     vendeur: { id: 1, nom: "[Nom du vendeur]", profil: "producteur" },
   },
   {
