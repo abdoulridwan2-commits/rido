@@ -21,7 +21,7 @@ export const annoncesExemple = [
     unite: "kg",
     lieu: "Atakpamé",
     statut: "disponible",
-    photo_principale: null,
+    photo_principale: "/images/exemples/tomates.webp",
     vendeur: { id: 2, nom: "[Nom du vendeur]", profil: "cooperative" },
   },
   {
