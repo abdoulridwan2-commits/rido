@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from django.contrib.auth import authenticate
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
@@ -27,6 +28,11 @@ def reponse_avec_jetons(utilisateur, code):
 class InscriptionView(APIView):
     permission_classes = [permissions.AllowAny]
 
+    @extend_schema(
+        request=InscriptionSerializer,
+        responses={201: None},
+        summary="Créer un compte",
+    )
     def post(self, request):
         serializer = InscriptionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -36,6 +42,12 @@ class InscriptionView(APIView):
 
 class ConnexionView(APIView):
     permission_classes = [permissions.AllowAny]
+
+    @extend_schema(
+        request=ConnexionSerializer,
+        responses={200: None},
+        summary="Se connecter",
+    )
 
     def post(self, request):
         serializer = ConnexionSerializer(data=request.data)

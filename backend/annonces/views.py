@@ -1,3 +1,4 @@
+from django.core import serializers
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, permissions, status
 from rest_framework.decorators import action
@@ -5,6 +6,8 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
+from drf_spectacular.utils import extend_schema
+from rest_framework import serializers
 
 from comptes.models import Profil, Utilisateur
 
@@ -74,6 +77,12 @@ class AnnonceViewSet(ModelViewSet):
         detail=True, methods=["post"], url_path="photos",
         parser_classes=[MultiPartParser, FormParser],
     )
+
+    @extend_schema(
+        request={"multipart/form-data": PhotoSerializer},
+        responses={201: PhotoSerializer},
+        summary="Ajouter une photo à l'annonce",
+    )
     def ajouter_photo(self, request, pk=None):
         annonce = self.get_object()
         if annonce.photos.count() >= NOMBRE_MAX_PHOTOS:
@@ -136,8 +145,17 @@ class VendeurView(generics.RetrieveAPIView):
 class CategoriesView(APIView):
     permission_classes = [permissions.AllowAny]
 
+    @extend_schema(
+        responses={200: None},
+        summary="Obtenir les catégories",
+    )
     def get(self, request):
         return Response([{"code": c, "nom": n} for c, n in Categorie.choices])
+
+class CodeNomSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    nom = serializers.CharField(required=False)
+    libelle = serializers.CharField(required=False)
 
 
 class UnitesView(APIView):
