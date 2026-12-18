@@ -1,7 +1,8 @@
 // HomePage.jsx : la page d'accueil publique de rido.
-// Sections : bandeau d'ouverture, accès par profil, marché, services à venir, appel à l'inscription.
+// Les annonces viennent maintenant de l'API (le back-end de mon frère), plus des fausses données.
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { annoncesExemple } from "../../marketplace/data/annoncesExemple";
+import { listerAnnonces } from "../../../lib/api";
 import AnnonceCard from "../../marketplace/components/AnnonceCard";
 import { profils } from "../../auth/data/profils";
 
@@ -23,11 +24,39 @@ const services = [
 ];
 
 export default function HomePage() {
+  // Trois "boîtes à mémoire" pour les annonces venues de l'API
+  const [annonces, setAnnonces] = useState([]); // la liste reçue
+  const [chargement, setChargement] = useState(true); // true tant qu'on attend la réponse
+  const [erreur, setErreur] = useState(""); // message d'erreur ('' = pas d'erreur)
+
+  // useEffect : s'exécute UNE fois, à l'arrivée sur la page (à cause du [] à la fin).
+  useEffect(() => {
+    // "annule" devient true si l'utilisateur quitte la page avant la réponse :
+    // on ignore alors la réponse, pour ne pas modifier une page qui n'existe plus.
+    let annule = false;
+
+    listerAnnonces({ tri: "recent" })
+      .then((donnees) => {
+        // La réponse a la forme { count, results: [...] } : on garde les 4 premières annonces
+        if (!annule) setAnnonces(donnees.results.slice(0, 4));
+      })
+      .catch((e) => {
+        if (!annule) setErreur(e.message);
+      })
+      .finally(() => {
+        if (!annule) setChargement(false);
+      });
+
+    // Cette fonction s'exécute quand on quitte la page
+    return () => {
+      annule = true;
+    };
+  }, []);
+
   return (
     // Les sections sont rangées en colonne, avec 64 px d'espace entre elles
     <div className="flex flex-col gap-16">
       {/* ----- 1. Bandeau d'ouverture ----- */}
-      {/* Sur téléphone : une colonne. À partir de 1024 px : deux colonnes (texte | photo) */}
       <section className="grid gap-8 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="text-base font-bold uppercase tracking-wide text-feuille">
@@ -55,7 +84,7 @@ export default function HomePage() {
           </div>
         </div>
 
-               {/* Photo d'ouverture : pas de chargement différé, car elle est visible dès l'arrivée */}
+        {/* Photo d'ouverture : pas de chargement différé, car elle est visible dès l'arrivée */}
         <img
           src="/images/accueil/ouverture.webp"
           alt="Étal de marché avec des poivrons rouges, jaunes et verts, des carottes et des concombres"
@@ -71,7 +100,6 @@ export default function HomePage() {
       <section>
         <h2 className="font-titre text-2xl font-bold text-nuit">Je suis…</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {/* On affiche tous les profils sauf "autre", chacun menant à l'inscription */}
           {profils
             .filter((p) => p.code !== "autre")
             .map((p) => (
@@ -87,7 +115,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* ----- 3. Le marché agricole (4 annonces d'exemple) ----- */}
+      {/* ----- 3. Le marché agricole (les 4 annonces les plus récentes, depuis l'API) ----- */}
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-titre text-2xl font-bold text-nuit">
@@ -100,13 +128,33 @@ export default function HomePage() {
             Voir tout le marché →
           </Link>
         </div>
-        <p className="mt-1 text-base text-doux">Annonces d'exemple</p>
-        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {/* slice(0, 4) : on prend seulement les 4 premières annonces de la liste */}
-          {annoncesExemple.slice(0, 4).map((annonce) => (
-            <AnnonceCard key={annonce.id} annonce={annonce} />
-          ))}
-        </div>
+
+        {/* Les trois cas possibles, affichés selon l'état de la page */}
+        {chargement && (
+          <p role="status" className="mt-4 text-lg text-doux">
+            Chargement des annonces…
+          </p>
+        )}
+        {erreur && (
+          <p
+            role="alert"
+            className="mt-4 rounded-xl bg-white p-4 text-lg font-semibold text-laterite"
+          >
+            {erreur}
+          </p>
+        )}
+        {!chargement && !erreur && annonces.length === 0 && (
+          <p className="mt-4 text-lg text-doux">
+            Aucune annonce pour le moment.
+          </p>
+        )}
+        {annonces.length > 0 && (
+          <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {annonces.map((annonce) => (
+              <AnnonceCard key={annonce.id} annonce={annonce} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* ----- 4. Les trois grandes entrées (à venir) ----- */}
