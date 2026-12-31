@@ -51,10 +51,11 @@ export const annoncesExemple = [
     titre: "Mangues",
     categorie: { code: "fruits", nom: "Fruits" },
     prix: 500,
-    unite: "kg",
+    unite: "kg", 
+
     lieu: "Atakpamé",
     statut: "disponible",
-    photo_principale: null,
+    photo_principale: "/images/exemples/mangues.webp",
     vendeur: { id: 5, nom: "[Nom du vendeur]", profil: "producteur" },
   },
   {
@@ -65,7 +66,7 @@ export const annoncesExemple = [
     unite: "kg",
     lieu: "Lomé",
     statut: "disponible",
-    photo_principale: null,
+    photo_principale: "/images/exemples/tilapia-frais.webp",
     vendeur: { id: 6, nom: "[Nom du vendeur]", profil: "pisciculteur" },
   },
   {
@@ -76,7 +77,7 @@ export const annoncesExemple = [
     unite: "kg",
     lieu: "Kara",
     statut: "disponible",
-    photo_principale: null,
+    photo_principale: "/images/exemples/riz-local.webp",
     vendeur: { id: 7, nom: "[Nom du vendeur]", profil: "cooperative" },
   },
   {
@@ -87,7 +88,7 @@ export const annoncesExemple = [
     unite: "sac",
     lieu: "Kara",
     statut: "sur_commande",
-    photo_principale: null,
+    photo_principale: "/images/exemples/engrais-npk.webp",
     vendeur: { id: 8, nom: "[Nom du vendeur]", profil: "fournisseur" },
   },
 ];
